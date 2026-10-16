@@ -29,7 +29,7 @@ with open("restore_sql.sql", 'w', encoding="utf-8", newline="\n") as f:
 
     f.write("FLUSH PRIVILEGES;")
 
-with open("import_db.sh", 'w') as f:
+with open("import_db.sh", 'w', encoding="utf-8") as f:
     for name, (user, password) in db.items():
         f.write(
             f"pv /www/backups/db/{name}.sql.gz | gunzip | mysql -u {user} -p'{password}' {name}\n"
