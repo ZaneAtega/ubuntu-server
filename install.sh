@@ -29,7 +29,7 @@ phpdismod xdebug
 apt install certbot python3-certbot-nginx -y
 # certbot --nginx -d example.com
 
-curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+curl -fsSL https://deb.nodesource.com/setup_26.x | bash -
 apt install nodejs -y
 
 apt install pv zip rsync -y
