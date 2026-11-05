@@ -1,4 +1,10 @@
 for site in /www/wwwroot/*; do
+    name=$(basename "$site")
+
+    if [[ "$name" != *hentai* && "$name" != *haven* ]]; then
+        continue
+    fi
+
     for plugin in /www/source/plugins/*; do
         rsync -av --delete "$plugin/" "$site/wp-content/plugins/$(basename "$plugin")/"
     done

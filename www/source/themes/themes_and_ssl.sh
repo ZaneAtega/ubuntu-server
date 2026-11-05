@@ -1,12 +1,28 @@
+ALL=false
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -a|--all)
+            ALL=true
+            shift
+            ;;
+    esac
+done
+
 OUTPUT='/www/source/themes/all-themes.zip'
 rm -f "$OUTPUT"
 
 TMP_DIR=$(mktemp -d)
 
 for site in /www/wwwroot/*; do
-    site_name=$(basename "$site")
-    mkdir -p "$TMP_DIR/$site_name/wp-content"
-    cp -r "$site/wp-content/themes" "$TMP_DIR/$site_name/wp-content/"
+    name=$(basename "$site")
+
+    if [[ "$ALL" != true && "$name" != *hentai* && "$name" != *haven* ]]; then
+        continue
+    fi
+
+    mkdir -p "$TMP_DIR/$name/wp-content"
+    cp -r "$site/wp-content/themes" "$TMP_DIR/$name/wp-content/"
 done
 
 cd "$TMP_DIR" || exit 1
