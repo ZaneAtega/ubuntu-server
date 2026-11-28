@@ -30,4 +30,4 @@ zip -r "$OUTPUT" .
 
 rm -rf "$TMP_DIR"
 
-cp -aL /etc/letsencrypt/live/. '/www/source/etc letsencrypt live/'
+cp -a /etc/letsencrypt/. '/www/source/etc letsencrypt/'
