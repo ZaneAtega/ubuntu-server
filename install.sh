@@ -32,4 +32,4 @@ apt install certbot python3-certbot-nginx -y
 curl -fsSL https://deb.nodesource.com/setup_26.x | bash -
 apt install nodejs -y
 
-apt install pv zip rsync -y
+apt install pv zip rsync gettext -y
